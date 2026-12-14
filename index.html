@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11151c"><meta name="description" content="OCHE PRO dartscore en toernooimanager">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png">
+<title>OCHE PRO</title>
+<style>
+:root{color-scheme:dark;--bg:#11151c;--panel:#1b222d;--line:#394454;--muted:#9ba8b9;--red:#ef4444;--white:#f7f8fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px max(16px,calc((100vw - 1000px)/2));background:#191f29;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:950;letter-spacing:4px}.logo span{color:var(--red)}.tag{font-size:10px;letter-spacing:2px;color:var(--muted)}
+main{max-width:1000px;margin:auto;padding:16px}.tabs{display:flex;gap:6px;overflow:auto;border-bottom:1px solid var(--line);margin-bottom:16px}
+.tabs button{background:none;color:var(--muted);border:0;border-bottom:2px solid transparent;padding:12px 14px;font-weight:800;white-space:nowrap;cursor:pointer}.tabs button.active{color:white;border-color:var(--red)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+button,.btn{cursor:pointer;border:0;border-radius:8px;padding:11px 14px;font-weight:750;background:var(--red);color:white}
+button.secondary{background:#303b4b;color:white}button:disabled{opacity:.4;cursor:not-allowed}
+input,select{width:100%;min-width:0;background:#10151d;border:1px solid #465164;color:white;border-radius:8px;padding:11px;font:inherit}
+label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px}.field{margin:10px 0}
+.muted{color:var(--muted)}.small{font-size:12px}.score{font-size:38px;font-weight:900}.red{color:var(--red)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cardbtn{width:100%;text-align:left;background:#222b38;border:1px solid var(--line);padding:16px;margin:5px 0}
+.hidden{display:none!important}.target{border:1px solid #465164;border-radius:10px;padding:10px;background:#222b38;text-align:center}.marks{font-size:20px;letter-spacing:2px;color:#ff666b;min-height:28px}
+.target button{padding:8px 3px;font-size:12px;background:#3a4658}.scorebox{background:#222b38;border-radius:10px;padding:13px;text-align:center;flex:1;min-width:130px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px 5px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:11px;letter-spacing:2px}
+@media(min-width:700px){main{padding:24px}.panel{padding:18px}}
+</style></head>
+<body>
+<header><div><div class="logo">OCHE <span>PRO</span></div><div class="tag">COMPETE · SCORE · WIN</div></div><div class="tag">DART GAME CENTER</div></header>
+<main>
+<nav class="tabs" id="tabs"><button class="active" data-page="home">Start</button><button data-page="x01">501 / 301</button><button data-page="mickey">Mickey Mouse</button><button data-page="tournament">Toernooi</button><button data-page="stats">Spelers & stand</button></nav>
+<section id="home">
+ <h1>Welkom bij OCHE PRO</h1><p class="muted">Kies een spelmodus of maak een eigen darttoernooi.</p>
+ <div class="grid">
+  <button class="cardbtn" data-go="x01">🎯 <b>501 / 301</b><br><span class="muted small">Aftellen, legs en bustcontrole</span></button>
+  <button class="cardbtn" data-go="mickey">🎪 <b>Mickey Mouse</b><br><span class="muted small">20 t/m 15 en bull sluiten</span></button>
+  <button class="cardbtn" data-go="tournament">🏆 <b>Toernooimanager</b><br><span class="muted small">Spelers en wedstrijdschema</span></button>
+ </div>
+ <div class="panel"><b>Spelersnamen</b><div class="grid"><div class="field"><label>Speler 1</label><input id="name1" value="Speler 1"></div><div class="field"><label>Speler 2</label><input id="name2" value="Speler 2"></div></div><button id="saveNames">Namen opslaan</button></div>
+ <p class="muted small">Je gegevens worden lokaal in deze browser bewaard. Deze versie heeft nog geen online accounts of synchronisatie tussen apparaten.</p>
+</section>
+<section id="x01" class="hidden">
+ <div class="row"><h2>501 / 301</h2><button class="secondary" id="newX">Nieuw spel</button></div>
+ <div class="grid"><div class="field"><label>Startscore</label><select id="startScore"><option>501</option><option>301</option><option>701</option></select></div><div class="field"><label>Legs om te winnen</label><select id="legsToWin"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div></div>
+ <div class="grid" id="xPlayers"></div>
+ <div class="panel"><div class="muted small">BEURT VAN</div><h2 id="xTurn">Speler 1</h2><div class="field"><label>Gegooide score (0–180)</label><input id="throwScore" type="number" min="0" max="180" placeholder="Bijvoorbeeld 100"></div><button id="submitScore">Score invoeren</button> <button class="secondary" id="undoX">Ongedaan maken</button><button class="secondary" id="nextLeg">Volgende leg</button><p id="xMessage" class="muted">Gooi je eerste beurt.</p></div>
+ <div class="panel"><b>Legstand</b><p id="xLegs" class="muted"></p></div>
+</section>
+<section id="mickey" class="hidden">
+ <div class="row"><h2>Mickey Mouse</h2><button class="secondary" id="newM">Nieuw spel</button></div>
+ <p class="muted small">Single = 1 mark · Dubbel = 2 marks · Triple = 3 marks. Buitenbull = 1 mark en inner bull = 2 marks. Wie alle zeven doelen als eerste drie keer sluit, wint.</p>
+ <div class="grid" id="mPlayers"></div><div class="grid" id="mBoard"></div><div class="panel"><b id="mTurn">Beurt van Speler 1</b><p id="mMessage" class="muted">Kies je treffer.</p><button class="secondary" id="undoM">Laatste treffer ongedaan maken</button></div>
+</section>
+<section id="tournament" class="hidden">
+ <h2>Toernooimanager</h2><div class="panel">
+  <div class="field"><label>Toernaam</label><input id="tourName" value="OCHE PRO Open"></div>
+  <div class="grid"><div class="field"><label>Format</label><select id="tourFormat"><option value="league">Iedereen tegen iedereen</option><option value="ko">Knock-out (4 of 8 spelers)</option></select></div><div class="field"><label>Spelvorm</label><select id="tourGame"><option>501</option><option>301</option><option>Mickey Mouse</option></select></div></div>
+  <div class="field"><label>Spelers (één naam per regel)</label><textarea id="tourPlayers" rows="5" placeholder="Jordy&#10;Mats&#10;Siem&#10;Tim"></textarea></div>
+  <button id="makeTournament">Genereer wedstrijden</button>
+ </div><div id="tourMatches"></div>
+</section>
+<section id="stats" class="hidden"><h2>Spelers & stand</h2><div class="panel"><p class="muted">Toernooistand verschijnt nadat je een schema hebt gemaakt en uitslagen invoert.</p><div id="standings"></div></div></section>
+</main><footer>OCHE PRO · DART GAME CENTER</footer>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);let names=['Speler 1','Speler 2'],turn=0,rem=[501,501],legWins=[0,0],xh=[],xDone=false;
+let mm=[{},{}],mh=[],mDone=false;let tournamentPlayers=[],games=[],gameType='501';
+function page(p){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==p));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>page(b.dataset.go));
+function getNames(){names=[$('name1').value.trim()||'Speler 1',$('name2').value.trim()||'Speler 2'];}
+$('saveNames').onclick=()=>{getNames();renderX();renderM();alert('Spelersnamen opgeslagen.');};
+function resetX(){getNames();let s=+$('startScore').value;rem=[s,s];turn=0;legWins=[0,0];xh=[];xDone=false;$('xMessage').textContent='Nieuw spel gestart.';renderX();}
+function renderX(){$('xPlayers').innerHTML=names.map((n,i)=>`<div class="scorebox"><div class="muted">${n}</div><div class="score ${turn===i?'red':''}">${rem[i]}</div><div class="small muted">Legs: ${legWins[i]}</div></div>`).join('');$('xTurn').textContent=names[turn];$('xLegs').textContent=names.map((n,i)=>n+': '+legWins[i]).join(' · ');}
+$('newX').onclick=resetX;$('startScore').onchange=resetX;
+$('submitScore').onclick=()=>{if(xDone)return;let raw=$('throwScore').value,v=Number(raw);if(raw===''||!Number.isInteger(v)||v<0||v>180)return $('xMessage').textContent='Vul een score tussen 0 en 180 in.';xh.push({rem:[...rem],turn,legWins:[...legWins],xDone});let left=rem[turn]-v;if(left<0||left===1){$('xMessage').textContent='Bust! Score telt niet.';turn=1-turn;}else if(left===0){rem[turn]=0;legWins[turn]++;if(legWins[turn]>=+$('legsToWin').value){xDone=true;$('xMessage').textContent=names[turn]+' wint de wedstrijd!';}else $('xMessage').textContent=names[turn]+' wint de leg. Klik Volgende leg.';}else{rem[turn]=left;$('xMessage').textContent=v+' punten gegooid.';turn=1-turn;}$('throwScore').value='';renderX();};
+$('undoX').onclick=()=>{let h=xh.pop();if(!h)return;rem=h.rem;turn=h.turn;legWins=h.legWins;xDone=h.xDone;$('xMessage').textContent='Vorige beurt hersteld.';renderX();};
+$('nextLeg').onclick=()=>{if(!rem.includes(0))return $('xMessage').textContent='De leg is nog niet afgelopen.';let s=+$('startScore').value;rem=[s,s];turn=(legWins[0]+legWins[1])%2;xh=[];xDone=false;$('xMessage').textContent='Nieuwe leg.';renderX();};
+function resetM(){getNames();mm=[{},{}];mh=[];turn=0;mDone=false;renderM();}
+function c(i,n){return mm[i][n]||0;}
+function renderM(){$('mPlayers').innerHTML=names.map((n,i)=>`<div class="scorebox"><b>${n}</b><div class="score">${Object.values(mm[i]).reduce((a,b)=>a+b,0)}/21</div><div class="small muted">${Object.values(mm[i]).filter(v=>v>=3).length}/7 doelen dicht</div></div>`).join('');let ns=['20','19','18','17','16','15','Bull'];$('mBoard').innerHTML=ns.map(n=>`<div class="target"><b>${n}</b><div class="grid"><div><div class="small muted">${names[0]}</div><div class="marks">${'●'.repeat(Math.min(3,c(0,n)))}${'○'.repeat(3-Math.min(3,c(0,n)))}</div></div><div><div class="small muted">${names[1]}</div><div class="marks">${'●'.repeat(Math.min(3,c(1,n)))}${'○'.repeat(3-Math.min(3,c(1,n)))}</div></div></div><div class="grid"><button data-hit="${n}:1">S</button><button data-hit="${n}:2">D</button><button data-hit="${n}:3">T</button></div>${n==='Bull'?'<div class="grid" style="margin-top:5px"><button data-hit="Bull:1">Outer</button><button data-hit="Bull:2">Inner</button></div>':''}</div>`).join('');document.querySelectorAll('[data-hit]').forEach(b=>b.onclick=()=>hit(...b.dataset.hit.split(':').map((x,i)=>i?+x:x)));$('mTurn').textContent='Beurt van '+names[turn];$('mMessage').textContent=mDone?names[1-turn]+' wint!':'Registreer de worpen van '+names[turn]+'.';}
+function hit(n,v){if(mDone)return;mh.push({mm:JSON.parse(JSON.stringify(mm)),turn,mDone});mm[turn][n]=Math.min(3,c(turn,n)+v);if(['20','19','18','17','16','15','Bull'].every(k=>c(turn,k)>=3))mDone=true;else turn=1-turn;renderM();}
+$('newM').onclick=resetM;$('undoM').onclick=()=>{let h=mh.pop();if(!h)return;mm=h.mm;turn=h.turn;mDone=h.mDone;renderM();};
+$('name1').onchange=()=>{getNames();renderX();renderM();};$('name2').onchange=$('name1').onchange;
+$('makeTournament').onclick=()=>{let ps=$('tourPlayers').value.split('\n').map(s=>s.trim()).filter(Boolean);if(new Set(ps).size!==ps.length)return alert('Iedere speler moet een unieke naam hebben.');let f=$('tourFormat').value;if(ps.length<(f==='ko'?4:2))return alert('Voeg meer spelers toe.');if(f==='ko'&&![4,8].includes(ps.length))return alert('Knock-out vereist in deze versie 4 of 8 spelers.');tournamentPlayers=ps;gameType=$('tourGame').value;games=[];if(f==='league'){for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++)games.push({a:ps[i],b:ps[j],sa:null,sb:null});}else{for(let i=0;i<ps.length;i+=2)games.push({a:ps[i],b:ps[i+1],sa:null,sb:null});}
+renderTournament();page('tournament');};
+function renderTournament(){$('tourMatches').innerHTML='<div class="panel"><b>'+($('tourName').value||'Toernooi')+' · '+gameType+'</b><p class="muted small">'+tournamentPlayers.length+' spelers · '+games.length+' wedstrijden in de eerste ronde / competitie</p>'+games.map((g,i)=>`<div class="panel"><div class="row"><b>${g.a} – ${g.b}</b><span class="muted small">${g.sa===null?'Te spelen':'Opgeslagen'}</span></div><div class="grid"><input type="number" min="0" placeholder="${g.a}" id="a${i}" value="${g.sa??''}"><input type="number" min="0" placeholder="${g.b}" id="b${i}" value="${g.sb??''}"></div><button style="margin-top:8px" data-save="${i}">Uitslag opslaan</button></div>`).join('')+'</div>';document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{let i=+b.dataset.save,a=$('a'+i).value,bv=$('b'+i).value;if(a===''||bv===''||+a===+bv||+a<0||+bv<0)return alert('Vul twee verschillende geldige uitslagen in.');games[i].sa=+a;games[i].sb=+bv;renderTournament();renderStandings();});}
+function renderStandings(){let d=tournamentPlayers.map(p=>({p,g:0,w:0,l:0,pts:0,for:0,against:0}));games.filter(g=>g.sa!==null).forEach(g=>{let a=d.find(x=>x.p===g.a),b=d.find(x=>x.p===g.b);if(!a||!b)return;a.g++;b.g++;a.for+=g.sa;a.against+=g.sb;b.for+=g.sb;b.against+=g.sa;if(g.sa>g.sb){a.w++;a.pts+=2;b.l++;}else{b.w++;b.pts+=2;a.l++;}});d.sort((a,b)=>b.pts-a.pts||(b.for-b.against)-(a.for-a.against));$('standings').innerHTML='<table><thead><tr><th>#</th><th>Speler</th><th>G</th><th>W</th><th>V</th><th>Ptn</th></tr></thead><tbody>'+d.map((x,i)=>`<tr><td>${i+1}</td><td>${x.p}</td><td>${x.g}</td><td>${x.w}</td><td>${x.l}</td><td>${x.pts}</td></tr>`).join('')+'</tbody></table>';}
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+resetX();resetM();
+})();
+</script></body></html>
