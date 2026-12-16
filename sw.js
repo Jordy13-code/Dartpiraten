@@ -1,5 +1,9 @@
-const C='dartpiraten-v10';
-const ASSETS=['./','./index.html','./manifest.webmanifest','./icons/dartpiraten-32.png','./icons/dartpiraten-180.png','./icons/dartpiraten-192.png','./icons/dartpiraten-512.png','./icons/dartpiraten-logo.webp'];
-self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(ASSETS)))});
+const C='dartpiraten-v11';
+const CORE=['./','./index.html'];
+const OPTIONAL=['./manifest.webmanifest?v=11','./apple-touch-icon.png?v=11','./dartpiraten-favicon.png?v=11','./dartpiraten-192.png?v=11','./dartpiraten-512.png?v=11'];
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(async c=>{await c.addAll(CORE);await Promise.allSettled(OPTIONAL.map(url=>c.add(url)))}))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k.startsWith('dartpiraten-')).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method==='GET'&&new URL(e.request.url).origin===location.origin)e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))});
+self.addEventListener('fetch',e=>{
+ if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
+ e.respondWith(fetch(e.request,{cache:'no-cache'}).catch(async()=>await caches.match(e.request)||(e.request.mode==='navigate'?await caches.match('./index.html'):Response.error())||Response.error()));
+});

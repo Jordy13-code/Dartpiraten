@@ -7,13 +7,13 @@
   "theme_color": "#100d0e",
   "icons": [
     {
-      "src": "icons/dartpiraten-192.png",
+      "src": "dartpiraten-192.png?v=11",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/dartpiraten-512.png",
+      "src": "dartpiraten-512.png?v=11",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
