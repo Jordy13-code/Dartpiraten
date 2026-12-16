@@ -1,1 +1,22 @@
-{"name":"DARTPIRATEN","short_name":"Dartpiraten","start_url":"./","display":"standalone","background_color":"#080808","theme_color":"#100d0e","icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"}]}
+{
+  "name": "DARTPIRATEN",
+  "short_name": "Dartpiraten",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#100d0e",
+  "icons": [
+    {
+      "src": "icons/dartpiraten-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/dartpiraten-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
