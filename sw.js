@@ -1,6 +1,6 @@
-const C='dartpiraten-v13';
+const C='dartpiraten-v15';
 const CORE=['./','./index.html'];
-const OPTIONAL=['./manifest.webmanifest?v=13','./apple-touch-icon.png?v=13','./dartpiraten-favicon.png?v=13','./dartpiraten-192.png?v=13','./dartpiraten-512.png?v=13'];
+const OPTIONAL=['./manifest.webmanifest?v=15','./apple-touch-icon.png?v=15','./dartpiraten-favicon.png?v=15','./dartpiraten-192.png?v=15','./dartpiraten-512.png?v=15'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(async c=>{await c.addAll(CORE);await Promise.allSettled(OPTIONAL.map(url=>c.add(url)))}))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k.startsWith('dartpiraten-')).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
